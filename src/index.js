@@ -19,6 +19,23 @@ app.use(express.urlencoded({ extended: true }));
 // Routes
 app.use('/events', eventRoutes);
 
+// Root endpoint
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Event Locator API is running',
+    endpoints: {
+      health: '/health',
+      events: '/events',
+      createEvent: 'POST /events',
+      getAllEvents: 'GET /events',
+      getEventById: 'GET /events/:id',
+      updateEvent: 'PUT /events/:id',
+      deleteEvent: 'DELETE /events/:id',
+    }
+  });
+});
+
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.status(200).json({ message: 'Server is running' });
